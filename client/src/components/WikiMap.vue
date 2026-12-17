@@ -394,7 +394,6 @@ onBeforeUnmount(() => {
 </template>
 <style scoped>
 .wiki-map {
-  --wiki-green: #c3f765;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -404,13 +403,18 @@ onBeforeUnmount(() => {
   min-height: clamp(430px, 60vh, 590px);
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #2b333c;
+  border: 1px solid var(--border-tech);
   border-radius: 14px;
-  color: #edf1f4;
+  color: var(--text-main);
   background:
-    radial-gradient(ellipse at 51% 49%, #172a2870, transparent 60%),
-    radial-gradient(#3a40477d 0.85px, transparent 1px) 0 0 / 20px 20px,
-    #0c1014;
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--accent-soft) 60%, transparent),
+      transparent 71%
+    ),
+    radial-gradient(color-mix(in srgb, var(--text-sub) 21%, transparent) 0.8px, transparent 1px) 0
+      0/20px 20px,
+    var(--bg-card);
 }
 .wiki-map button {
   display: inline-flex;
@@ -425,7 +429,7 @@ onBeforeUnmount(() => {
   white-space: nowrap;
   border-radius: 7px;
   border: 1px solid transparent;
-  color: #c6cdd7;
+  color: var(--text-main);
   background: transparent;
   cursor: pointer;
 }
@@ -442,14 +446,14 @@ onBeforeUnmount(() => {
   padding: 15px 16px 0;
 }
 .map-tools button {
-  background: #171d23cc;
-  border-color: #303945;
+  background: color-mix(in srgb, var(--surface-soft) 80%, transparent);
+  border-color: var(--border-tech);
 }
 .wiki-map button:hover:not(:disabled),
 .wiki-map button[aria-pressed='true'] {
-  color: var(--wiki-green);
-  border-color: #556d3c;
-  background: #22301d;
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
 }
 .wiki-map button:disabled {
   opacity: 0.43;
@@ -469,7 +473,7 @@ onBeforeUnmount(() => {
 }
 .helper {
   margin-left: auto;
-  color: #9ba7b5;
+  color: var(--text-sub);
   font-size: 12px;
 }
 .map-stage {
@@ -487,7 +491,7 @@ onBeforeUnmount(() => {
   display: grid;
   place-items: center;
   font-size: 13px;
-  color: #a1aab6;
+  color: var(--text-sub);
 }
 .field {
   position: absolute;
@@ -498,14 +502,14 @@ onBeforeUnmount(() => {
 }
 .wire {
   fill: none;
-  stroke: #607690;
+  stroke: var(--border-tech);
   stroke-width: 1.2;
   opacity: 0.55;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
 .wire.hot {
-  stroke: #acd984;
+  stroke: var(--accent);
   opacity: 0.9;
   stroke-width: 1.65;
 }
@@ -529,7 +533,8 @@ onBeforeUnmount(() => {
 .orb .core {
   stroke: var(--tone);
   stroke-width: 1.5;
-  fill: color-mix(in srgb, var(--tone) 13%, #121820);
+  fill: color-mix(in srgb, var(--tone) 13%, var(--bg-card));
+  filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--tone) 17%, transparent));
   transition: transform 0.15s;
 }
 .halo {
@@ -540,14 +545,14 @@ onBeforeUnmount(() => {
   opacity: 0.28;
   stroke: var(--tone);
   stroke-width: 2;
-  filter: drop-shadow(0 0 15px var(--tone));
+  filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--tone) 17%, transparent));
 }
 .orb.selected .core {
   fill: var(--tone);
 }
 .orb.selected .glyph,
 .orb.selected .amount {
-  color: #10200b;
+  color: var(--text-inverse);
   fill: currentColor;
 }
 .orb.selected .glyph {
@@ -575,15 +580,15 @@ onBeforeUnmount(() => {
   opacity: 0.23;
 }
 .orb:focus-visible .halo {
-  stroke: white;
+  stroke: var(--text-main);
   stroke-width: 3;
   opacity: 0.7;
 }
 .label {
-  fill: #edf1f5;
+  fill: var(--text-main);
   font-size: 14px;
   font-weight: 550;
-  stroke: #0e1217;
+  stroke: var(--bg-card);
   stroke-width: 6px;
   stroke-linejoin: round;
   paint-order: stroke fill;
@@ -617,8 +622,8 @@ onBeforeUnmount(() => {
   flex: none;
 }
 .compass {
-  border: 1px solid #303944;
-  background: #161b21;
+  border: 1px solid var(--border-tech);
+  background: var(--bg-card);
   border-radius: 9px;
   padding: 2px;
   margin-left: auto;
@@ -635,7 +640,7 @@ onBeforeUnmount(() => {
   font-variant-numeric: tabular-nums;
 }
 .compass button:nth-child(4) {
-  border-left-color: #333943;
+  border-left-color: var(--border-tech);
   border-radius: 0;
 }
 @media (max-width: 780px) {

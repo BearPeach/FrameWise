@@ -2,7 +2,36 @@
 
 **跨视频查证，每条引用都能回到原片。** FrameWise 把一组视频整理成可搜索、可追问的知识库。你可以从 Wiki 阅读一个概念，向 AI 助手提问，再点击引用回放支撑结论的片段。
 
-[三段样片](test-fixtures/videobrain) · [本地启动](#本地启动) · [离线评测](#离线评测) · [知识库接口](docs/videobrain-plan.md) · [AI 助手](docs/videobrain-assistant.md)
+[运行图例](#运行图例) · [三段样片](test-fixtures/videobrain) · [本地启动](#本地启动) · [离线评测](#离线评测) · [知识库接口](docs/videobrain-plan.md) · [AI 助手](docs/videobrain-assistant.md)
+
+## 运行图例
+
+以下截图来自「纸白陶红」版工作台，使用仓库里的三段 Java 并发合成课和本地测试库的索引结果。
+
+**在 Wiki 图谱中找到 AQS**　选中 AQS 后，右侧列出三门课中的相关片段。前两门课给出了直接依据，第三门课只提到了这个术语。
+
+![Wiki 图谱以 AQS 为中心，右侧列出两条直接依据和一条仅提及的引文](docs/screenshots/wiki-graph.png)
+
+**沿着两条关系回看原片**　在全屏 AI 助手里勾选 A、B 两门课，输入「Semaphore 和 CAS 有什么联系？」并点「查图」。点「按路径加入队列」后连续播放。下图中，播放器已从第一门课切到第二门课，正在核对 AQS 如何使用 CAS。
+
+![左侧展示 Semaphore 经 AQS 关联 CAS 的两跳路径，右侧正在连播第二段 B-AQS.mp4](docs/screenshots/assistant-replay.png)
+
+<details>
+<summary>展开查看上传与分析、课程管理和 Wiki 文档</summary>
+
+**上传与分析**　拖入本地视频或粘贴网页链接。导入的视频保存在资料库中，可单独分析，也可加入知识库。
+
+![上传与分析首页的本地文件、网页链接入口和三段样片](docs/screenshots/upload.png)
+
+**课程管理**　把视频加入同一个知识库，分别查看文本索引、向量索引和知识图谱的处理状态。
+
+![三门课的文本索引、向量索引和知识图谱均已就绪](docs/screenshots/courses.png)
+
+**Wiki 文档**　打开 AQS 词条，点击正文里的引文编号回到对应片段，或选择「基于本页提问」继续追问。
+
+![AQS 词条的目录、正文、原片证据和引用此页的其他词条](docs/screenshots/wiki-document.png)
+
+</details>
 
 ## 一个可以验证的问题
 

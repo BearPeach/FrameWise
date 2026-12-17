@@ -161,7 +161,7 @@ h2 {
 }
 h2 small {
   padding: 2px 8px;
-  background: #232831;
+  background: var(--border-tech);
   border-radius: 6px;
   vertical-align: middle;
   margin-left: 5px;
@@ -200,9 +200,9 @@ svg {
   opacity: 0.78;
 }
 .filters button[aria-pressed='true'] {
-  background: #272f1d;
-  color: var(--lime);
-  border-color: #3e4a2b;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
 }
 .filters label {
   position: relative;
@@ -211,7 +211,7 @@ svg {
 .filters svg {
   position: absolute;
   left: 11px;
-  color: #8993a2;
+  color: var(--text-sub);
 }
 .filters input[type='search'] {
   width: 245px;
@@ -234,7 +234,7 @@ thead th {
   font-size: 12px;
   font-weight: 500;
   color: var(--hint);
-  background: #191d23;
+  background: var(--surface-soft);
   padding-block: 11px;
 }
 thead th:first-child {
@@ -254,10 +254,10 @@ th:last-child {
   padding-right: 15px;
 }
 tbody tr:not(:last-child) > * {
-  border-bottom: 1px solid #282d33;
+  border-bottom: 1px solid var(--border-tech);
 }
 tbody tr:hover {
-  background: #171b20;
+  background: var(--surface-soft);
 }
 .file {
   display: flex;
@@ -267,8 +267,8 @@ tbody tr:hover {
   font-size: 14px;
 }
 .file svg {
-  color: #b5c7da;
-  background: #202833;
+  color: var(--text-main);
+  background: var(--surface-soft);
   border-radius: 8px;
   padding: 8px;
   width: 34px;
@@ -286,7 +286,7 @@ details {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #afbbc9;
+  color: var(--text-sub);
 }
 .signal::before {
   content: '';
@@ -297,14 +297,14 @@ details {
   flex: none;
 }
 .READY::before {
-  background: #a6d671;
+  background: var(--accent);
 }
 .RUNNING {
-  color: #9cc9ff;
+  color: var(--course);
 }
 .PARTIAL,
 .FAILED {
-  color: #f3b170;
+  color: var(--warning);
 }
 .actions {
   display: flex;
@@ -316,7 +316,7 @@ details {
   white-space: nowrap;
 }
 .actions .remove:hover:not(:disabled) {
-  color: #ff9c92;
+  color: var(--danger);
 }
 @container workspace (max-width: 930px) {
   thead th:first-child {

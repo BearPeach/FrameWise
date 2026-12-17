@@ -1,9 +1,9 @@
 // Wiki links are navigational. Keep a single undirected edge even if both pages link back.
 export const wikiTypes = {
-  GUIDE: { label: '导览', color: '#f4c983' },
-  TOPIC: { label: '专题', color: '#c1a1ff' },
-  CONCEPT: { label: '概念', color: '#c3f765' },
-  COURSE: { label: '课程', color: '#84c3ff' },
+  GUIDE: { label: '导览', color: 'var(--guide)' },
+  TOPIC: { label: '专题', color: 'var(--topic)' },
+  CONCEPT: { label: '概念', color: 'var(--concept)' },
+  COURSE: { label: '课程', color: 'var(--course)' },
 }
 
 function order(a, b) {

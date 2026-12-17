@@ -11,11 +11,11 @@ body:has(.vb),
   width: 100% !important;
 }
 .va-panel .vb-answer button.vb-link {
-  color: var(--green);
+  color: var(--accent);
   font-weight: 650;
 }
 .va-panel .vb-scope-toggle:disabled {
-  color: #d6dce6;
+  color: var(--text-main);
 }
 .va-attribution {
   white-space: nowrap;
@@ -29,21 +29,19 @@ body:has(.vb),
   position: fixed;
   bottom: 26px;
   right: clamp(16px, 3vw, 42px);
-  border: 1px solid #daff77;
-  border-radius: 30px;
-  background: var(--lime);
-  color: #18220a;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--text-inverse);
   padding: 12px 20px;
-  box-shadow:
-    0 5px 24px #0007,
-    0 1px 18px #baff3528;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 24%, transparent);
   z-index: 55;
   font-size: 15px;
   font-weight: 700;
 }
 .vb .va-launch:hover:not(:disabled) {
-  background: #deff87;
-  color: #101608;
+  background: var(--accent-hover);
+  color: var(--text-inverse);
 }
 .va-launch svg,
 .va-panel .va-star {
@@ -52,13 +50,13 @@ body:has(.vb),
   fill: currentColor;
 }
 .va-panel .va-star {
-  color: var(--lime);
+  color: var(--accent);
 }
 .va-shade {
   position: fixed;
   inset: 0;
   z-index: 115;
-  background: #040509ad;
+  background: var(--scrim);
 }
 .va-panel {
   position: fixed;
@@ -70,7 +68,7 @@ body:has(.vb),
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: #101216;
+  background: var(--bg-card);
   border-left: 1px solid var(--line);
   box-shadow: -8px 0 28px #0003;
   outline: none;
@@ -98,7 +96,7 @@ body:has(.vb),
   left: 3px;
   width: 2px;
   height: 100%;
-  background: var(--green);
+  background: var(--accent);
 }
 .va-top {
   padding: 13px 19px;
@@ -114,7 +112,7 @@ body:has(.vb),
   place-items: center;
   background: none;
   border: 0;
-  color: #b2bac9;
+  color: var(--text-sub);
   border-radius: 7px;
   width: 32px;
   height: 32px;
@@ -122,7 +120,7 @@ body:has(.vb),
   font-size: 18px;
 }
 .vb .va-icon:hover {
-  background: #272b30;
+  background: var(--border-tech);
 }
 .va-icon svg,
 .va-compose svg {
@@ -151,7 +149,7 @@ body:has(.vb),
 .va-panel :is(.va-tools, .va-scroll, .va-preview, .va-bottom) {
   overflow: auto;
   scrollbar-width: thin;
-  scrollbar-color: #464c54 transparent;
+  scrollbar-color: var(--border-tech) transparent;
   overscroll-behavior: contain;
 }
 .va-panel .va-tools {
@@ -165,7 +163,7 @@ body:has(.vb),
 .va-panel .vb-scope {
   padding: 13px 20px;
   margin: 0;
-  border-bottom: 1px solid #272b32;
+  border-bottom: 1px solid var(--border-tech);
   flex: none;
 }
 .va-panel .vb-scope-toggle {
@@ -194,7 +192,7 @@ body:has(.vb),
 }
 .va-panel .va-back button,
 .va-panel .va-relations {
-  color: var(--green);
+  color: var(--accent);
 }
 .va-preview {
   min-height: 0;
@@ -226,7 +224,7 @@ body:has(.vb),
 .va-welcome .va-star {
   height: 37px;
   width: 37px;
-  filter: drop-shadow(0 0 12px #c1ff3c48);
+  filter: drop-shadow(0 0 12px var(--accent-soft));
 }
 .va-welcome h2 {
   font-size: 20px;
@@ -247,10 +245,10 @@ body:has(.vb),
   margin-top: 10px;
   text-align: left;
   padding: 12px 14px;
-  background: #171a20;
+  background: var(--surface-soft);
 }
 .va-welcome span {
-  color: var(--green);
+  color: var(--accent);
 }
 .va-turn {
   padding: 24px 0 12px;
@@ -258,8 +256,8 @@ body:has(.vb),
 }
 .va-user {
   white-space: pre-wrap;
-  background: #28331d;
-  color: #e1f6c2;
+  background: var(--accent-soft);
+  color: var(--accent);
   border-radius: 14px 14px 3px 14px;
   padding: 11px 15px;
   max-width: 90%;
@@ -278,7 +276,7 @@ body:has(.vb),
 }
 .va-answer-head strong {
   font-size: 14px;
-  color: #dbdee4;
+  color: var(--text-main);
 }
 .va-thinking {
   color: var(--hint);
@@ -286,7 +284,7 @@ body:has(.vb),
 }
 .va-thinking i {
   display: inline-block;
-  background: var(--lime);
+  background: var(--accent);
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -297,7 +295,7 @@ body:has(.vb),
   color: var(--hint);
 }
 .va-panel summary:hover {
-  color: var(--green);
+  color: var(--accent);
 }
 .va-steps ol {
   padding: 8px 0 8px 24px;
@@ -306,7 +304,7 @@ body:has(.vb),
   margin-bottom: 4px;
 }
 .va-steps strong {
-  color: #e4e8ec;
+  color: var(--text-main);
 }
 .va-panel .vb-answer {
   border: none;
@@ -316,15 +314,15 @@ body:has(.vb),
   line-height: 1.85;
 }
 .va-panel .vb-gap {
-  color: #efc694;
+  color: var(--warning);
 }
 .va-panel .vb-answer .vb-link {
   padding: 0 4px;
 }
 .va-panel .va-relations {
   margin: 5px 0 12px;
-  background: #19201a;
-  border-color: #35412b;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
 }
 .va-sources {
   border-top: 1px solid var(--line);
@@ -343,13 +341,13 @@ body:has(.vb),
   flex: none;
   max-height: 55%;
   padding: 10px 18px max(12px, env(safe-area-inset-bottom));
-  border-top: 1px solid #252931;
-  background: #111318;
+  border-top: 1px solid var(--border-tech);
+  background: var(--bg-card);
 }
 .va-context {
   padding: 0 6px 0 10px;
-  color: #caeaa6;
-  background: #1d251b;
+  color: var(--accent);
+  background: var(--accent-soft);
   border-radius: 6px;
   font-size: 12px;
   margin-bottom: 10px;
@@ -367,9 +365,9 @@ body:has(.vb),
 .va-modes {
   display: flex;
   padding: 3px;
-  background: #090b0f;
+  background: var(--bg-deep);
   border-radius: 9px;
-  border: 1px solid #282c35;
+  border: 1px solid var(--border-tech);
 }
 .va-modes button {
   display: inline-flex;
@@ -391,13 +389,13 @@ body:has(.vb),
   overflow-wrap: anywhere;
 }
 .va-modes button[aria-pressed='true'] {
-  background: #29311e;
-  color: var(--lime);
+  background: var(--accent-soft);
+  color: var(--accent);
   font-weight: 700;
 }
 .va-switch button[aria-expanded='true'],
 .va-bottom .va-cost {
-  color: #f0cb96;
+  color: var(--warning);
 }
 .va-settings {
   font-size: 12px;
@@ -407,13 +405,13 @@ body:has(.vb),
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  background: #1a1d23;
-  border: 1px solid #383f48;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-tech);
   border-radius: 14px;
   padding: 12px;
 }
 .va-compose:focus-within {
-  border-color: #91b755;
+  border-color: var(--accent);
 }
 .va-compose textarea {
   font: inherit;
@@ -428,7 +426,7 @@ body:has(.vb),
   min-height: 58px;
 }
 .va-compose textarea::placeholder {
-  color: #939da9;
+  color: var(--text-sub);
 }
 .va-compose button.vb-primary {
   padding: 0;
@@ -455,7 +453,7 @@ body:has(.vb),
   width: clamp(355px, 33vw, 520px);
   height: 100%;
   max-height: none;
-  background: #13161a;
+  background: var(--bg-card);
   border-left: 1px solid var(--line);
 }
 .va-wide .va-preview {
@@ -466,7 +464,7 @@ body:has(.vb),
   padding: 20px 20px 0;
 }
 .va-wide .va-chat {
-  background: #0e1014;
+  background: var(--bg-deep);
 }
 .va-wide .va-scroll,
 .va-wide .va-bottom {

@@ -190,7 +190,7 @@ const formatTime = (timeStr) => {
 .project-card {
   background: var(--bg-card);
   border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-paper);
   border: 1px solid var(--border-tech);
   overflow: hidden;
   transition: transform 0.2s;
@@ -198,7 +198,7 @@ const formatTime = (timeStr) => {
 }
 .project-card:hover {
   transform: translateY(-2px);
-  border-color: var(--accent-lime);
+  border-color: var(--accent);
 }
 .card-meta {
   display: flex;
@@ -206,18 +206,18 @@ const formatTime = (timeStr) => {
   padding: 1.5rem;
   align-items: center;
   border-bottom: 1px solid var(--border-tech);
-  background: rgba(18, 21, 18, 0.5);
+  background: var(--surface-soft);
 }
 .meta-icon {
   width: 56px;
   height: 56px;
-  background: rgba(197, 249, 70, 0.05);
-  border: 1px solid var(--accent-lime);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+  border: 1px solid var(--accent);
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-lime);
+  color: var(--accent);
 }
 .filename-mask {
   font-size: 1.1rem;
@@ -243,18 +243,18 @@ const formatTime = (timeStr) => {
   border-radius: 4px;
 }
 .status-indicator.completed {
-  color: var(--accent-lime);
-  border: 1px solid var(--accent-lime);
-  background: rgba(197, 249, 70, 0.1);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 .status-indicator.processing {
-  color: var(--accent-purple);
-  border: 1px solid var(--accent-purple);
+  color: var(--accent);
+  border: 1px solid var(--accent);
   animation: blink 1s infinite;
 }
 .status-indicator.failed {
-  color: #ff7c88;
-  border: 1px solid #ff4757;
+  color: var(--danger);
+  border: 1px solid var(--danger);
   background: rgba(255, 71, 87, 0.08);
 }
 .status-indicator.unknown {
@@ -271,7 +271,7 @@ const formatTime = (timeStr) => {
   border: none;
   width: 36px;
   height: 36px;
-  color: #71757a;
+  color: var(--text-sub);
   cursor: pointer;
   opacity: 0;
   transition:
@@ -284,7 +284,7 @@ const formatTime = (timeStr) => {
   opacity: 1;
 }
 .delete-btn:hover:not(:disabled) {
-  color: #ff4757;
+  color: var(--danger);
 }
 .delete-btn:disabled {
   cursor: progress;
@@ -296,7 +296,7 @@ const formatTime = (timeStr) => {
   grid-template-columns: 1fr 1fr 1.5fr;
   gap: 12px;
   padding: 12px;
-  background: rgba(5, 8, 5, 0.5);
+  background: var(--surface-soft);
 }
 .dock-item {
   position: relative;
@@ -315,17 +315,17 @@ const formatTime = (timeStr) => {
   overflow: hidden;
 }
 .dock-item:hover:not(:disabled) {
-  color: var(--accent-lime);
-  border-color: var(--accent-lime);
-  background: rgba(197, 249, 70, 0.05);
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 .dock-item:disabled {
   opacity: 0.3;
   cursor: not-allowed;
 }
 .dock-item.ai-core {
-  border-color: var(--accent-purple);
-  color: var(--accent-purple);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .dock-item.ai-core .label-group {
   display: flex;
@@ -335,13 +335,13 @@ const formatTime = (timeStr) => {
 }
 .dock-item.ai-core .item-sub {
   font-size: 0.75rem;
-  color: var(--accent-purple);
+  color: var(--accent);
   opacity: 0.8;
 }
 .dock-item.ai-core:hover:not(:disabled) {
-  border-color: var(--accent-lime);
+  border-color: var(--accent);
   color: var(--text-inverse);
-  background: var(--accent-lime);
+  background: var(--accent);
 }
 .dock-item.ai-core:hover:not(:disabled) .item-sub {
   color: var(--text-inverse);

@@ -1,9 +1,9 @@
 .vw {
-  --wiki-bg: #101318;
-  --wiki-rule: #292f37;
-  --wiki-soft: #a2adbc;
+  --wiki-bg: var(--bg-card);
+  --wiki-rule: var(--border-tech);
+  --wiki-soft: var(--text-sub);
   --wiki-height: clamp(600px, calc(100svh - 310px), 830px);
-  --category: var(--lime);
+  --category: var(--accent);
 }
 .vw-bar {
   margin: 0 0 16px;
@@ -46,7 +46,7 @@
   width: 100%;
   font-size: 13px;
   padding: 8px 34px;
-  color: #eff4fb;
+  color: var(--text-main);
 }
 .vw-find > svg {
   position: absolute;
@@ -73,9 +73,9 @@
   overflow: auto;
   padding: 6px;
   z-index: 25;
-  border: 1px solid #434955;
-  box-shadow: 0 16px 40px #0008;
-  background: #171b22;
+  border: 1px solid var(--border-tech);
+  box-shadow: var(--shadow-float);
+  background: var(--bg-card);
   border-radius: 12px;
 }
 .vw-results p {
@@ -90,7 +90,7 @@
   padding: 10px;
 }
 .vw-results button:hover {
-  background: #212832;
+  background: var(--surface-soft);
 }
 .vw-results small {
   display: block;
@@ -124,7 +124,7 @@
   padding: 20px 21px;
   overflow: auto;
   scrollbar-width: thin;
-  scrollbar-color: #414855 transparent;
+  scrollbar-color: var(--border-tech) transparent;
 }
 .vw-topline {
   display: flex;
@@ -137,7 +137,7 @@
   padding: 0 5px;
   background: none;
   border-color: transparent;
-  color: #dce4ef;
+  color: var(--text-main);
 }
 .vw .vw-topline .vw-arrow:disabled {
   opacity: 0.36;
@@ -145,7 +145,7 @@
 .vw .vw-topline .vb-link,
 .vw button.vw-proof {
   font-size: 12px;
-  color: var(--lime);
+  color: var(--accent);
 }
 .vw-type {
   font-size: 12px;
@@ -157,7 +157,7 @@
   letter-spacing: 0.08em;
 }
 .vw-topline .vw-type {
-  border-left: 1px solid #343b46;
+  border-left: 1px solid var(--border-tech);
   margin-left: 3px;
   padding-left: 14px;
 }
@@ -180,7 +180,7 @@
 }
 .vw .vw-intro {
   font-size: 14px;
-  color: #b2bdcc;
+  color: var(--text-sub);
   line-height: 1.82;
 }
 .vw-section {
@@ -210,13 +210,13 @@
   padding: 11px 13px;
   margin-top: 10px;
   text-align: left;
-  background: #171c22;
-  border: 1px solid #2b333c;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-tech);
   border-radius: 9px;
 }
 .vw .vw-reference:hover:not(:disabled) {
-  background: #1c2228;
-  border-color: #56654a;
+  background: var(--surface-soft);
+  border-color: var(--accent-border);
 }
 .vw .vw-source-title {
   display: flex;
@@ -236,16 +236,16 @@
   min-width: 19px;
   text-align: center;
   border-radius: 5px;
-  color: var(--lime);
-  background: #2a351e;
+  color: var(--accent);
+  background: var(--accent-soft);
   flex: none;
 }
 .vw-source-title svg {
   margin-left: auto;
-  color: var(--lime);
+  color: var(--accent);
 }
 .vw .vw-quote {
-  color: #bbc6d3;
+  color: var(--text-sub);
   font-size: 13px;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -262,10 +262,10 @@
 }
 .vw-reference em {
   font-style: normal;
-  color: #ebc085;
+  color: var(--warning);
 }
 .vw-reference em.direct {
-  color: #a7cc91;
+  color: var(--accent);
 }
 .vw .vw-proof {
   margin-top: 6px;
@@ -283,8 +283,8 @@
   text-align: left;
   padding: 5px 9px;
   font-size: 12px;
-  background: #191e25;
-  border-color: #313943;
+  background: var(--surface-soft);
+  border-color: var(--border-tech);
 }
 .vw-tags i {
   width: 6px;
@@ -298,7 +298,7 @@
 }
 .vw .vw-ask button,
 .vw .vw-tags button[aria-pressed='true'] {
-  color: var(--lime);
+  color: var(--accent);
 }
 .vw-tree {
   padding: 13px 10px;
@@ -331,24 +331,24 @@
 }
 .vw-tree .vw-tree-node {
   padding-left: 19px;
-  color: #acb8c7;
+  color: var(--text-sub);
 }
 .vw .vw-tree-node[aria-current='page'] {
-  color: var(--lime);
-  background: #222c1b;
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 .vw-tree button:hover {
-  background: #1d242b;
+  background: var(--surface-soft);
 }
 .vw-reader {
   padding: 0;
-  background: #12161b;
+  background: var(--bg-card);
 }
 .vw-reader .vw-topline {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #12161bf5;
+  background: color-mix(in srgb, var(--bg-card) 96%, transparent);
   border-bottom: 1px solid var(--wiki-rule);
   padding: 13px 16px;
 }
@@ -372,7 +372,7 @@
 .vw-prose {
   font-size: 15px;
   line-height: 2;
-  color: #d9dfe7;
+  color: var(--text-main);
   white-space: pre-wrap;
 }
 .vw .vw-inline {
@@ -380,21 +380,21 @@
   border: none;
   border-radius: 0;
   font: inherit;
-  color: #bcf579;
+  color: var(--accent);
   background: none;
   text-align: left;
   display: inline;
   text-decoration: underline;
-  text-decoration-color: #719548;
+  text-decoration-color: var(--accent-border);
   text-underline-offset: 4px;
 }
 .vw .vw-inline:hover:not(:disabled) {
-  background: #24351e;
+  background: var(--accent-soft);
 }
 .vw button.vw-cite {
-  color: var(--lime);
+  color: var(--accent);
   padding: 0 5px;
-  background: #27331d;
+  background: var(--accent-soft);
   border-radius: 4px;
   margin-left: 4px;
   vertical-align: super;

@@ -1,4 +1,33 @@
 :root {
+  /* 纸白陶红 */
+  color-scheme: light;
+  --bg-deep: #f5f0e7;
+  --bg-card: #fffcf6;
+  --surface-soft: #f4ede2;
+  --text-main: #332d25;
+  --text-sub: #756759;
+  --text-inverse: #fffaf4;
+  --border-tech: #dcd1c0;
+  --accent: #aa4029;
+  --accent-hover: #8d321f;
+  --accent-soft: #f6e4d9;
+  --accent-border: color-mix(in srgb, var(--accent) 37%, var(--border-tech));
+  --danger: #ac2332;
+  --warning: #9e4828;
+  --guide: #9b6130;
+  --topic: #a63e28;
+  --concept: #4f705b;
+  --course: #485e79;
+  --video-bg: #171411;
+  --scrim: rgb(40 30 20 / 48%);
+  --shadow-paper: 0 4px 16px rgb(51 45 37 / 4%);
+  --shadow-float: 0 8px 28px rgb(51 45 37 / 13%);
+  --shadow-accent: 0 3px 12px rgb(170 64 41 / 12%);
+  --font-title: Georgia, SimSun, serif;
+  --font-body: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-body);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -20,6 +49,6 @@ textarea {
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #c5f946;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

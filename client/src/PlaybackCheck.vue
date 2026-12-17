@@ -109,8 +109,8 @@ article.vb {
   max-width: 780px;
   margin: 24px auto;
   padding: 24px;
-  background: #131518;
-  color: #efefef;
+  background: var(--bg-card);
+  color: var(--text-main);
   font-family: system-ui, sans-serif;
 }
 table {
