@@ -1,0 +1,110 @@
+{
+  "clips" : 3,
+  "positive" : 10,
+  "top1" : 10,
+  "top5" : 10,
+  "falseRefusal" : 0,
+  "negative" : 10,
+  "correctRefusal" : 9,
+  "rows" : [ {
+    "ordinal" : 1,
+    "answerable" : true,
+    "refused" : false,
+    "rank" : 1
+  }, {
+    "ordinal" : 2,
+    "answerable" : true,
+    "refused" : false,
+    "rank" : 1
+  }, {
+    "ordinal" : 3,
+    "answerable" : true,
+    "refused" : false,
+    "rank" : 1
+  }, {
+    "ordinal" : 4,
+    "answerable" : true,
+    "refused" : false,
+    "rank" : 1
+  }, {
+    "ordinal" : 5,
+    "answerable" : true,
+    "refused" : false,
+    "rank" : 1
+  }, {
+    "ordinal" : 6,
+    "answerable" : true,
+    "refused" : false,
+    "rank" : 1
+  }, {
+    "ordinal" : 7,
+    "answerable" : true,
+    "refused" : false,
+    "rank" : 1
+  }, {
+    "ordinal" : 8,
+    "answerable" : true,
+    "refused" : false,
+    "rank" : 1
+  }, {
+    "ordinal" : 9,
+    "answerable" : true,
+    "refused" : false,
+    "rank" : 1
+  }, {
+    "ordinal" : 10,
+    "answerable" : true,
+    "refused" : false,
+    "rank" : 1
+  }, {
+    "ordinal" : 11,
+    "answerable" : false,
+    "refused" : true,
+    "rank" : 0
+  }, {
+    "ordinal" : 12,
+    "answerable" : false,
+    "refused" : true,
+    "rank" : 0
+  }, {
+    "ordinal" : 13,
+    "answerable" : false,
+    "refused" : true,
+    "rank" : 0
+  }, {
+    "ordinal" : 14,
+    "answerable" : false,
+    "refused" : true,
+    "rank" : 0
+  }, {
+    "ordinal" : 15,
+    "answerable" : false,
+    "refused" : true,
+    "rank" : 0
+  }, {
+    "ordinal" : 16,
+    "answerable" : false,
+    "refused" : true,
+    "rank" : 0
+  }, {
+    "ordinal" : 17,
+    "answerable" : false,
+    "refused" : true,
+    "rank" : 0
+  }, {
+    "ordinal" : 18,
+    "answerable" : false,
+    "refused" : true,
+    "rank" : 0
+  }, {
+    "ordinal" : 19,
+    "answerable" : false,
+    "refused" : false,
+    "rank" : 0
+  }, {
+    "ordinal" : 20,
+    "answerable" : false,
+    "refused" : true,
+    "rank" : 0
+  } ]
+}

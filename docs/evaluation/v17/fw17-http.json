@@ -1,0 +1,28 @@
+[ {
+  "scenario" : "exact",
+  "threads" : 8,
+  "count" : 200,
+  "failures" : 0,
+  "flowsPerSecond" : 185.53758634339462,
+  "p50Ms" : 39.3295,
+  "p95Ms" : 65.8754,
+  "p99Ms" : 75.0292
+}, {
+  "scenario" : "hot",
+  "threads" : 8,
+  "count" : 200,
+  "failures" : 0,
+  "flowsPerSecond" : 109.43442374705108,
+  "p50Ms" : 69.8377,
+  "p95Ms" : 94.3328,
+  "p99Ms" : 116.1235
+}, {
+  "scenario" : "answerAndPlay",
+  "threads" : 8,
+  "count" : 200,
+  "failures" : 0,
+  "flowsPerSecond" : 155.4391540814708,
+  "p50Ms" : 48.7703,
+  "p95Ms" : 68.9707,
+  "p99Ms" : 76.0707
+} ]

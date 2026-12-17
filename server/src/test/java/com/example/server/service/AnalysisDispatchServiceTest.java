@@ -1,0 +1,135 @@
+package com.example.server.service;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
+
+import com.example.server.dto.*;
+import com.example.server.entity.MediaFile;
+import org.junit.jupiter.api.Test;
+import org.springframework.data.redis.core.StringRedisTemplate;
+
+class AnalysisDispatchServiceTest {
+  @Test
+  void evenImmediateConsumerCompletionCannotBeFollowedByAQueuedEvent() {
+    Fixture fixture = fixture();
+    java.util.List<TaskStage> stages = new java.util.ArrayList<>();
+    doAnswer(
+            call -> {
+              stages.add(call.getArgument(4));
+              return null;
+            })
+        .when(fixture.events)
+        .publishAnalysis(anyLong(), anyString(), any(), any(), any());
+    doAnswer(
+            call -> {
+              fixture.events.publishAnalysis(
+                  7L,
+                  "goal",
+                  AnalysisMode.GENERAL,
+                  TaskStatus.completed("done"),
+                  TaskStage.COMPLETED);
+              return null;
+            })
+        .when(fixture.runs)
+        .dispatch(any(AnalysisTaskMsg.class));
+    assertEquals(
+        AnalysisDispatchService.SubmissionResult.ACCEPTED,
+        fixture.service.submit(media(), "goal", null));
+    assertEquals(java.util.List.of(TaskStage.QUEUED, TaskStage.COMPLETED), stages);
+  }
+
+  @Test
+  void failedTransactionIsVisibleAndDoesNotDispatch() {
+    var fixture = fixture();
+    doThrow(new IllegalStateException("DB failure"))
+        .when(fixture.runs)
+        .create(anyString(), any(), any(), isNull());
+    assertEquals(
+        AnalysisDispatchService.SubmissionResult.FAILED,
+        fixture.service.submit(media(), "goal", null));
+    verify(fixture.checkpoints)
+        .saveStage(7L, "goal", AnalysisMode.GENERAL, TaskStage.DISPATCH_FAILED);
+    verify(fixture.runs, never()).dispatch(any());
+  }
+
+  @Test
+  void notificationFailureDoesNotPreventDispatch() {
+    Fixture fixture = fixture();
+    doThrow(new IllegalStateException("event transport unavailable"))
+        .when(fixture.events)
+        .publishAnalysis(anyLong(), anyString(), any(), any(), any());
+    assertEquals(
+        AnalysisDispatchService.SubmissionResult.ACCEPTED,
+        fixture.service.submit(media(), "goal", null));
+    verify(fixture.runs).dispatch(any(AnalysisTaskMsg.class));
+  }
+
+  private Fixture fixture() {
+    StringRedisTemplate redis = mock(StringRedisTemplate.class);
+    doReturn(1L)
+        .when(redis)
+        .execute(
+            any(org.springframework.data.redis.core.script.RedisScript.class),
+            anyList(),
+            any(Object[].class));
+    var runs = mock(AnalysisRuns.class);
+    var events = mock(TaskEventService.class);
+    var checkpoints = mock(AgentCheckpointService.class);
+    return new Fixture(
+        new AnalysisDispatchService(
+            mock(AiService.class), mock(MediaService.class), redis, runs, events, checkpoints),
+        runs,
+        events,
+        checkpoints);
+  }
+
+  private MediaFile media() {
+    MediaFile media = new MediaFile();
+    media.setId(7L);
+    media.setUserId(1L);
+    return media;
+  }
+
+  private record Fixture(
+      AnalysisDispatchService service,
+      AnalysisRuns runs,
+      TaskEventService events,
+      AgentCheckpointService checkpoints) {}
+
+  @Test
+  void identicalContentInDifferentMediaRecordsGetsIndependentTasksButSameMediaCannotOverlap() {
+    var f = fixture();
+    var dispatch = f.service;
+    var active = new java.util.HashSet<String>();
+    when(f.runs.active(anyString())).thenAnswer(c -> active.contains(c.getArgument(0)));
+    doAnswer(
+            c -> {
+              active.add(c.getArgument(0));
+              return null;
+            })
+        .when(f.runs)
+        .create(anyString(), any(), any(), isNull());
+    MediaFile first = new MediaFile();
+    first.setId(7L);
+    first.setUserId(1L);
+    MediaFile second = new MediaFile();
+    second.setId(8L);
+    second.setUserId(2L);
+
+    assertEquals(
+        AnalysisDispatchService.SubmissionResult.ACCEPTED, dispatch.submit(first, "goal", null));
+    assertFalse(dispatch.isActive(8L, "goal"));
+    assertEquals(
+        AnalysisDispatchService.SubmissionResult.ACCEPTED, dispatch.submit(second, "goal", null));
+    assertEquals(
+        AnalysisDispatchService.SubmissionResult.DUPLICATE, dispatch.submit(first, "goal", null));
+    AgentFeedback revision = mock(AgentFeedback.class);
+    assertEquals(
+        AnalysisDispatchService.SubmissionResult.DUPLICATE,
+        dispatch.submit(first, "goal", revision));
+    assertTrue(dispatch.isActive(7L, "goal"));
+    assertTrue(dispatch.isActive(8L, "goal"));
+    verify(f.runs, times(2)).dispatch(any());
+  }
+}

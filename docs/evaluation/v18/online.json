@@ -1,0 +1,114 @@
+{
+  "proposed" : [ {
+    "segmentId" : "s0",
+    "source" : "ASR",
+    "subject" : "高程网格",
+    "predicate" : "使用",
+    "object" : "地面控制点",
+    "quote" : "高程网格使用地面控制点。"
+  }, {
+    "segmentId" : "s1",
+    "source" : "ASR",
+    "subject" : "采集系统",
+    "predicate" : "包含",
+    "object" : "滤波器",
+    "quote" : "滤波器是采集系统的组成部分。"
+  } ],
+  "validated" : [ {
+    "evidenceId" : "1:sample:s0",
+    "source" : "ASR",
+    "quote" : "高程网格使用地面控制点",
+    "subject" : {
+      "key" : "高程网格",
+      "name" : "高程网格",
+      "type" : "课程术语",
+      "aliases" : [ ]
+    },
+    "predicate" : "使用",
+    "object" : {
+      "key" : "地面控制点",
+      "name" : "地面控制点",
+      "type" : "课程术语",
+      "aliases" : [ ]
+    }
+  }, {
+    "evidenceId" : "1:sample:s1",
+    "source" : "ASR",
+    "quote" : "滤波器是采集系统的组成部分",
+    "subject" : {
+      "key" : "采集系统",
+      "name" : "采集系统",
+      "type" : "课程术语",
+      "aliases" : [ ]
+    },
+    "predicate" : "包含",
+    "object" : {
+      "key" : "滤波器",
+      "name" : "滤波器",
+      "type" : "课程术语",
+      "aliases" : [ ]
+    }
+  } ],
+  "去程用时多少分钟？" : {
+    "claims" : [ {
+      "text" : "去程用时一刻钟，即15分钟。",
+      "kind" : "SUMMARY",
+      "evidenceIds" : [ "1:sample:s0" ],
+      "quotes" : [ {
+        "id" : "1:sample:s0",
+        "text" : "去程用时一刻钟，乘客在沿途欣赏海景。"
+      } ]
+    }, {
+      "text" : "《课程1》原文“去程用时一刻钟，乘客在沿途欣赏海景。返程用时没有记录。”",
+      "kind" : "QUOTE",
+      "evidenceIds" : [ "1:sample:s0" ],
+      "quotes" : [ ]
+    }, {
+      "text" : "《课程1》原文“两所学校各抽样五十位同学，第一所平均阅读时长为三十分钟，第二所为五十分钟。”",
+      "kind" : "QUOTE",
+      "evidenceIds" : [ "1:sample:s1" ],
+      "quotes" : [ ]
+    } ],
+    "calls" : 2,
+    "warnings" : [ ]
+  },
+  "两所学校共有多少人一本书也没读？" : {
+    "claims" : [ {
+      "text" : "摘要核对未找到能回答该问题的原文，请调整问题或扩大课程范围。",
+      "kind" : "REFUSAL",
+      "evidenceIds" : [ ],
+      "quotes" : [ ]
+    } ],
+    "calls" : 1,
+    "warnings" : [ ]
+  },
+  "根据桥墩照片，六月的河流流量是多少？" : {
+    "claims" : [ {
+      "text" : "摘要核对未找到能回答该问题的原文，请调整问题或扩大课程范围。",
+      "kind" : "REFUSAL",
+      "evidenceIds" : [ ],
+      "quotes" : [ ]
+    } ],
+    "calls" : 1,
+    "warnings" : [ ]
+  },
+  "去程用时和返程用时各是多久？" : {
+    "claims" : [ {
+      "text" : "去程用时一刻钟。",
+      "kind" : "SUMMARY",
+      "evidenceIds" : [ "1:sample:s0" ],
+      "quotes" : [ {
+        "id" : "1:sample:s0",
+        "text" : "去程用时一刻钟"
+      } ]
+    }, {
+      "text" : "缺少所求数值或计算所需的数据，仅列出已核实的部分。",
+      "kind" : "GAP",
+      "evidenceIds" : [ ],
+      "quotes" : [ ]
+    } ],
+    "calls" : 2,
+    "warnings" : [ ]
+  },
+  "requests" : 7
+}

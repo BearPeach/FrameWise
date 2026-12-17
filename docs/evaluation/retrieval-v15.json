@@ -1,0 +1,350 @@
+{
+  "TEXT" : {
+    "count" : 16,
+    "top5" : 8,
+    "mrr5" : 0.5,
+    "top1" : 8,
+    "cases" : [ {
+      "rank" : 0,
+      "expected" : "1:live:s0",
+      "query" : "Java 哪个关键字可以让共享代码区每次只进一个人？",
+      "top" : [ ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s0",
+      "query" : "Semaphore 有几个许可？",
+      "top" : [ "2:live:s0" ]
+    }, {
+      "rank" : 0,
+      "expected" : "3:live:s0",
+      "query" : "生产端太快，容器装满后怎样让写入方等一等？",
+      "top" : [ ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s0",
+      "query" : "怎么降低反复新建工作线程的成本？",
+      "top" : [ "4:live:s0", "2:live:s3" ]
+    }, {
+      "rank" : 0,
+      "expected" : "1:live:s1",
+      "query" : "怎样发现我保存前别人已经改了这条记录？",
+      "top" : [ ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s1",
+      "query" : "Redis 故障切换可能遗失什么？",
+      "top" : [ "2:live:s1" ]
+    }, {
+      "rank" : 0,
+      "expected" : "3:live:s1",
+      "query" : "同一笔订单的事件到达两遍怎样防止二次处理？",
+      "top" : [ ]
+    }, {
+      "rank" : 0,
+      "expected" : "4:live:s1",
+      "query" : "大量根本不存在的 key 如何在查库之前过滤掉？",
+      "top" : [ ]
+    }, {
+      "rank" : 1,
+      "expected" : "1:live:s2",
+      "query" : "热点键失效时怎样避免所有人同时回源？",
+      "top" : [ "1:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s2",
+      "query" : "缓存雪崩",
+      "top" : [ "2:live:s2" ]
+    }, {
+      "rank" : 0,
+      "expected" : "3:live:s2",
+      "query" : "机器宕机重启后依靠哪一种日志恢复已提交的修改？",
+      "top" : [ ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s2",
+      "query" : "哪个日志支持事务回滚？",
+      "top" : [ "4:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "1:live:s3",
+      "query" : "联合索引最左前缀原则",
+      "top" : [ "1:live:s3" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s3",
+      "query" : "复用线程导致上一个用户的信息残留怎么办？",
+      "top" : [ "2:live:s3" ]
+    }, {
+      "rank" : 0,
+      "expected" : "4:live:s3",
+      "query" : "值从 A 变成 B 又变回 A，如何察觉中途发生过修改？",
+      "top" : [ ]
+    }, {
+      "rank" : 0,
+      "expected" : "2:live:s4",
+      "query" : "双方各占一把锁又互相等对方，怎么预防？",
+      "top" : [ ]
+    } ]
+  },
+  "VECTOR" : {
+    "count" : 16,
+    "top5" : 16,
+    "mrr5" : 0.9375,
+    "top1" : 14,
+    "cases" : [ {
+      "rank" : 1,
+      "expected" : "1:live:s0",
+      "query" : "Java 哪个关键字可以让共享代码区每次只进一个人？",
+      "top" : [ "1:live:s0" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s0",
+      "query" : "Semaphore 有几个许可？",
+      "top" : [ "2:live:s0" ]
+    }, {
+      "rank" : 1,
+      "expected" : "3:live:s0",
+      "query" : "生产端太快，容器装满后怎样让写入方等一等？",
+      "top" : [ "3:live:s0" ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s0",
+      "query" : "怎么降低反复新建工作线程的成本？",
+      "top" : [ "4:live:s0", "2:live:s4", "1:live:s0", "4:live:s4", "2:live:s3" ]
+    }, {
+      "rank" : 2,
+      "expected" : "1:live:s1",
+      "query" : "怎样发现我保存前别人已经改了这条记录？",
+      "top" : [ "4:live:s3", "1:live:s1", "3:live:s4", "2:live:s1", "4:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s1",
+      "query" : "Redis 故障切换可能遗失什么？",
+      "top" : [ "2:live:s1", "3:live:s4", "3:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "3:live:s1",
+      "query" : "同一笔订单的事件到达两遍怎样防止二次处理？",
+      "top" : [ "3:live:s1", "2:live:s4", "1:live:s2", "4:live:s0", "2:live:s0" ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s1",
+      "query" : "大量根本不存在的 key 如何在查库之前过滤掉？",
+      "top" : [ "4:live:s1", "1:live:s1" ]
+    }, {
+      "rank" : 1,
+      "expected" : "1:live:s2",
+      "query" : "热点键失效时怎样避免所有人同时回源？",
+      "top" : [ "1:live:s2", "2:live:s4", "4:live:s0", "2:live:s1", "4:live:s1" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s2",
+      "query" : "缓存雪崩",
+      "top" : [ "2:live:s2", "1:live:s2", "4:live:s1" ]
+    }, {
+      "rank" : 1,
+      "expected" : "3:live:s2",
+      "query" : "机器宕机重启后依靠哪一种日志恢复已提交的修改？",
+      "top" : [ "3:live:s2", "4:live:s2", "2:live:s1", "1:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s2",
+      "query" : "哪个日志支持事务回滚？",
+      "top" : [ "4:live:s2", "3:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "1:live:s3",
+      "query" : "联合索引最左前缀原则",
+      "top" : [ "1:live:s3" ]
+    }, {
+      "rank" : 2,
+      "expected" : "2:live:s3",
+      "query" : "复用线程导致上一个用户的信息残留怎么办？",
+      "top" : [ "4:live:s0", "2:live:s3", "3:live:s1", "1:live:s2", "2:live:s4" ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s3",
+      "query" : "值从 A 变成 B 又变回 A，如何察觉中途发生过修改？",
+      "top" : [ "4:live:s3", "3:live:s3", "2:live:s1", "4:live:s2", "3:live:s1" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s4",
+      "query" : "双方各占一把锁又互相等对方，怎么预防？",
+      "top" : [ "2:live:s4", "1:live:s2" ]
+    } ]
+  },
+  "HYBRID" : {
+    "count" : 16,
+    "top5" : 16,
+    "mrr5" : 0.96875,
+    "top1" : 15,
+    "cases" : [ {
+      "rank" : 1,
+      "expected" : "1:live:s0",
+      "query" : "Java 哪个关键字可以让共享代码区每次只进一个人？",
+      "top" : [ "1:live:s0" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s0",
+      "query" : "Semaphore 有几个许可？",
+      "top" : [ "2:live:s0" ]
+    }, {
+      "rank" : 1,
+      "expected" : "3:live:s0",
+      "query" : "生产端太快，容器装满后怎样让写入方等一等？",
+      "top" : [ "3:live:s0" ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s0",
+      "query" : "怎么降低反复新建工作线程的成本？",
+      "top" : [ "4:live:s0", "2:live:s3", "1:live:s0", "4:live:s4", "2:live:s4" ]
+    }, {
+      "rank" : 2,
+      "expected" : "1:live:s1",
+      "query" : "怎样发现我保存前别人已经改了这条记录？",
+      "top" : [ "4:live:s3", "1:live:s1", "3:live:s4", "2:live:s1", "4:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s1",
+      "query" : "Redis 故障切换可能遗失什么？",
+      "top" : [ "2:live:s1", "3:live:s4", "3:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "3:live:s1",
+      "query" : "同一笔订单的事件到达两遍怎样防止二次处理？",
+      "top" : [ "3:live:s1", "2:live:s4", "1:live:s2", "4:live:s0", "2:live:s0" ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s1",
+      "query" : "大量根本不存在的 key 如何在查库之前过滤掉？",
+      "top" : [ "4:live:s1", "1:live:s1" ]
+    }, {
+      "rank" : 1,
+      "expected" : "1:live:s2",
+      "query" : "热点键失效时怎样避免所有人同时回源？",
+      "top" : [ "1:live:s2", "2:live:s4", "4:live:s0", "2:live:s1", "4:live:s1" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s2",
+      "query" : "缓存雪崩",
+      "top" : [ "2:live:s2", "1:live:s2", "4:live:s1" ]
+    }, {
+      "rank" : 1,
+      "expected" : "3:live:s2",
+      "query" : "机器宕机重启后依靠哪一种日志恢复已提交的修改？",
+      "top" : [ "3:live:s2", "4:live:s2", "2:live:s1", "1:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s2",
+      "query" : "哪个日志支持事务回滚？",
+      "top" : [ "4:live:s2", "3:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "1:live:s3",
+      "query" : "联合索引最左前缀原则",
+      "top" : [ "1:live:s3" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s3",
+      "query" : "复用线程导致上一个用户的信息残留怎么办？",
+      "top" : [ "2:live:s3", "4:live:s0", "3:live:s1", "1:live:s2", "2:live:s4" ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s3",
+      "query" : "值从 A 变成 B 又变回 A，如何察觉中途发生过修改？",
+      "top" : [ "4:live:s3", "3:live:s3", "2:live:s1", "4:live:s2", "3:live:s1" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s4",
+      "query" : "双方各占一把锁又互相等对方，怎么预防？",
+      "top" : [ "2:live:s4", "1:live:s2" ]
+    } ]
+  },
+  "BGE" : {
+    "count" : 16,
+    "top5" : 16,
+    "mrr5" : 0.96875,
+    "top1" : 15,
+    "cases" : [ {
+      "rank" : 1,
+      "expected" : "1:live:s0",
+      "query" : "Java 哪个关键字可以让共享代码区每次只进一个人？",
+      "top" : [ "1:live:s0" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s0",
+      "query" : "Semaphore 有几个许可？",
+      "top" : [ "2:live:s0" ]
+    }, {
+      "rank" : 1,
+      "expected" : "3:live:s0",
+      "query" : "生产端太快，容器装满后怎样让写入方等一等？",
+      "top" : [ "3:live:s0" ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s0",
+      "query" : "怎么降低反复新建工作线程的成本？",
+      "top" : [ "4:live:s0", "2:live:s3", "1:live:s0", "4:live:s4", "2:live:s4" ]
+    }, {
+      "rank" : 2,
+      "expected" : "1:live:s1",
+      "query" : "怎样发现我保存前别人已经改了这条记录？",
+      "top" : [ "4:live:s3", "1:live:s1", "3:live:s4", "2:live:s1", "4:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s1",
+      "query" : "Redis 故障切换可能遗失什么？",
+      "top" : [ "2:live:s1", "3:live:s4", "3:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "3:live:s1",
+      "query" : "同一笔订单的事件到达两遍怎样防止二次处理？",
+      "top" : [ "3:live:s1", "2:live:s4", "1:live:s2", "4:live:s0", "3:live:s0" ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s1",
+      "query" : "大量根本不存在的 key 如何在查库之前过滤掉？",
+      "top" : [ "4:live:s1", "1:live:s1" ]
+    }, {
+      "rank" : 1,
+      "expected" : "1:live:s2",
+      "query" : "热点键失效时怎样避免所有人同时回源？",
+      "top" : [ "1:live:s2", "4:live:s1", "2:live:s4", "2:live:s1", "4:live:s0" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s2",
+      "query" : "缓存雪崩",
+      "top" : [ "2:live:s2", "1:live:s2", "4:live:s1" ]
+    }, {
+      "rank" : 1,
+      "expected" : "3:live:s2",
+      "query" : "机器宕机重启后依靠哪一种日志恢复已提交的修改？",
+      "top" : [ "3:live:s2", "4:live:s2", "2:live:s1", "1:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s2",
+      "query" : "哪个日志支持事务回滚？",
+      "top" : [ "4:live:s2", "3:live:s2" ]
+    }, {
+      "rank" : 1,
+      "expected" : "1:live:s3",
+      "query" : "联合索引最左前缀原则",
+      "top" : [ "1:live:s3" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s3",
+      "query" : "复用线程导致上一个用户的信息残留怎么办？",
+      "top" : [ "2:live:s3", "4:live:s0", "3:live:s1", "1:live:s2", "2:live:s1" ]
+    }, {
+      "rank" : 1,
+      "expected" : "4:live:s3",
+      "query" : "值从 A 变成 B 又变回 A，如何察觉中途发生过修改？",
+      "top" : [ "4:live:s3", "3:live:s3", "2:live:s1", "4:live:s2", "3:live:s1" ]
+    }, {
+      "rank" : 1,
+      "expected" : "2:live:s4",
+      "query" : "双方各占一把锁又互相等对方，怎么预防？",
+      "top" : [ "2:live:s4", "1:live:s2" ]
+    } ]
+  }
+}

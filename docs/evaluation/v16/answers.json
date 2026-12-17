@@ -1,0 +1,37 @@
+{
+  "WORKFLOW" : {
+    "steps" : [ "核对检索范围", "本地关键词检索", "合并证据", "核对摘要", "复核来源" ],
+    "elapsedMs" : 2268,
+    "warnings" : [ ],
+    "calls" : 2,
+    "claims" : [ {
+      "text" : "Semaphore 通过许可计数限制并发数，示例中有五个许可，因此最多同时放行五个请求。",
+      "kind" : "SUMMARY",
+      "evidenceIds" : [ "1:fixture:s0" ],
+      "quotes" : [ {
+        "id" : "1:fixture:s0",
+        "text" : "Semaphore 使用许可计数限制并发数。示例中有五个许可，可以同时放行五个请求。"
+      } ]
+    }, {
+      "text" : "《课程1》原文“Semaphore 使用许可计数限制并发数。示例中有五个许可，可以同时放行五个请求。”",
+      "kind" : "QUOTE",
+      "evidenceIds" : [ "1:fixture:s0" ],
+      "quotes" : [ ]
+    } ]
+  },
+  "AGENT" : {
+    "steps" : [ "核对检索范围", "任务规划", "第 1 轮 · 关键词检索", "结论核验", "证据评估", "引用核验", "复核来源" ],
+    "elapsedMs" : 1830,
+    "warnings" : [ ],
+    "calls" : 3,
+    "claims" : [ {
+      "text" : "本课 Semaphore 示例中有五个许可，最多同时放行五个请求。",
+      "kind" : "SYNTHESIS",
+      "evidenceIds" : [ "1:fixture:s0" ],
+      "quotes" : [ {
+        "id" : "1:fixture:s0",
+        "text" : "示例中有五个许可，可以同时放行五个请求。"
+      } ]
+    } ]
+  }
+}

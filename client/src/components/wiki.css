@@ -1,0 +1,481 @@
+.vw {
+  --wiki-bg: #101318;
+  --wiki-rule: #292f37;
+  --wiki-soft: #a2adbc;
+  --wiki-height: clamp(600px, calc(100svh - 310px), 830px);
+  --category: var(--lime);
+}
+.vw-bar {
+  margin: 0 0 16px;
+  gap: 12px;
+}
+.vw-info {
+  gap: 12px;
+  margin-right: auto;
+}
+.vw-info strong {
+  font-size: 16px;
+}
+.vw-info span {
+  font-size: 13px;
+  color: var(--wiki-soft);
+}
+.vw-info i {
+  padding: 0 4px;
+  font-style: normal;
+}
+.vw :is(.vw-info, .vw-find, .vw-topline, .vw-folder, .vw-source-title) svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -3px;
+  flex: none;
+}
+.vw-find {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(320px, 33vw);
+  color: var(--wiki-soft);
+}
+.vw .vw-find input[type='search'] {
+  width: 100%;
+  font-size: 13px;
+  padding: 8px 34px;
+  color: #eff4fb;
+}
+.vw-find > svg {
+  position: absolute;
+  left: 11px;
+  pointer-events: none;
+}
+.vw-find kbd {
+  position: absolute;
+  right: 9px;
+  font:
+    11px ui-monospace,
+    monospace;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 5px;
+  pointer-events: none;
+}
+.vw-results {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: min(420px, 92vw);
+  max-height: 52vh;
+  overflow: auto;
+  padding: 6px;
+  z-index: 25;
+  border: 1px solid #434955;
+  box-shadow: 0 16px 40px #0008;
+  background: #171b22;
+  border-radius: 12px;
+}
+.vw-results p {
+  padding: 10px;
+}
+.vw-results button {
+  display: block;
+  text-align: left;
+  background: none;
+  width: 100%;
+  border: 0;
+  padding: 10px;
+}
+.vw-results button:hover {
+  background: #212832;
+}
+.vw-results small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vw-results span {
+  margin-right: 10px;
+}
+.vw-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(330px, 31%, 420px);
+  gap: 16px;
+  align-items: start;
+}
+.vw-grid.vw-docs {
+  grid-template-columns: clamp(190px, 19%, 270px) minmax(0, 1fr) clamp(292px, 27%, 365px);
+  gap: 12px;
+}
+.vw-pane,
+.vw-canvas {
+  height: var(--wiki-height);
+  min-width: 0;
+  scroll-margin-top: 136px;
+}
+.vw-pane {
+  border: 1px solid var(--wiki-rule);
+  background: var(--wiki-bg);
+  border-radius: 13px;
+  padding: 20px 21px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #414855 transparent;
+}
+.vw-topline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vw .vw-topline .vw-arrow {
+  font: 18px/1.4 system-ui;
+  padding: 0 5px;
+  background: none;
+  border-color: transparent;
+  color: #dce4ef;
+}
+.vw .vw-topline .vw-arrow:disabled {
+  opacity: 0.36;
+}
+.vw .vw-topline .vb-link,
+.vw button.vw-proof {
+  font-size: 12px;
+  color: var(--lime);
+}
+.vw-type {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--category);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  letter-spacing: 0.08em;
+}
+.vw-topline .vw-type {
+  border-left: 1px solid #343b46;
+  margin-left: 3px;
+  padding-left: 14px;
+}
+.vw-type::before,
+.vw-tree-node i,
+.vw-tags i {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--category);
+  border-radius: 50%;
+}
+.vw h2 {
+  font-size: clamp(23px, 2.15vw, 31px);
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+  margin: 18px 0 9px;
+}
+.vw .vw-intro {
+  font-size: 14px;
+  color: #b2bdcc;
+  line-height: 1.82;
+}
+.vw-section {
+  padding: 18px 0;
+  border-top: 1px solid var(--wiki-rule);
+}
+.vw-intro + .vw-section {
+  margin-top: 21px;
+}
+.vw-rail .vw-section:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+.vw h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.vw h3 small {
+  padding-left: 6px;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.vw .vw-reference {
+  display: block;
+  width: 100%;
+  padding: 11px 13px;
+  margin-top: 10px;
+  text-align: left;
+  background: #171c22;
+  border: 1px solid #2b333c;
+  border-radius: 9px;
+}
+.vw .vw-reference:hover:not(:disabled) {
+  background: #1c2228;
+  border-color: #56654a;
+}
+.vw .vw-source-title {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.vw-source-title strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.vw-source-title i {
+  font:
+    11px/19px ui-monospace,
+    monospace;
+  min-width: 19px;
+  text-align: center;
+  border-radius: 5px;
+  color: var(--lime);
+  background: #2a351e;
+  flex: none;
+}
+.vw-source-title svg {
+  margin-left: auto;
+  color: var(--lime);
+}
+.vw .vw-quote {
+  color: #bbc6d3;
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 7px 0;
+  line-height: 1.65;
+}
+.vw-reference small {
+  font-size: 11px;
+}
+.vw-reference small span {
+  font-family: ui-monospace, monospace;
+}
+.vw-reference em {
+  font-style: normal;
+  color: #ebc085;
+}
+.vw-reference em.direct {
+  color: #a7cc91;
+}
+.vw .vw-proof {
+  margin-top: 6px;
+}
+.vw-tags {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 11px;
+}
+.vw .vw-tags button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  padding: 5px 9px;
+  font-size: 12px;
+  background: #191e25;
+  border-color: #313943;
+}
+.vw-tags i {
+  width: 6px;
+  height: 6px;
+}
+.vw .vw-ask {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.vw .vw-ask button,
+.vw .vw-tags button[aria-pressed='true'] {
+  color: var(--lime);
+}
+.vw-tree {
+  padding: 13px 10px;
+}
+.vw-tree button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 8px;
+}
+.vw .vw-toggle {
+  display: none;
+}
+.vw-folder + .vw-folder {
+  margin-top: 10px;
+  border-top: 1px solid var(--wiki-rule);
+  padding-top: 10px;
+}
+.vw-folder small,
+.vw-toggle span {
+  margin-left: auto;
+}
+.vw-folder > button:first-child {
+  font-weight: 600;
+}
+.vw-tree .vw-tree-node {
+  padding-left: 19px;
+  color: #acb8c7;
+}
+.vw .vw-tree-node[aria-current='page'] {
+  color: var(--lime);
+  background: #222c1b;
+}
+.vw-tree button:hover {
+  background: #1d242b;
+}
+.vw-reader {
+  padding: 0;
+  background: #12161b;
+}
+.vw-reader .vw-topline {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #12161bf5;
+  border-bottom: 1px solid var(--wiki-rule);
+  padding: 13px 16px;
+}
+.vw-reader .vw-topline button {
+  font-size: 12px;
+}
+.vw-copy {
+  padding: clamp(18px, 2.1vw, 38px);
+}
+.vw-copy h2 {
+  margin: 11px 0 13px;
+}
+.vw-copy h3 {
+  font-size: 17px;
+  margin: 24px 0 10px;
+}
+.vw-copy section:first-of-type {
+  margin-top: 21px;
+  border-top: 1px solid var(--wiki-rule);
+}
+.vw-prose {
+  font-size: 15px;
+  line-height: 2;
+  color: #d9dfe7;
+  white-space: pre-wrap;
+}
+.vw .vw-inline {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font: inherit;
+  color: #bcf579;
+  background: none;
+  text-align: left;
+  display: inline;
+  text-decoration: underline;
+  text-decoration-color: #719548;
+  text-underline-offset: 4px;
+}
+.vw .vw-inline:hover:not(:disabled) {
+  background: #24351e;
+}
+.vw button.vw-cite {
+  color: var(--lime);
+  padding: 0 5px;
+  background: #27331d;
+  border-radius: 4px;
+  margin-left: 4px;
+  vertical-align: super;
+  font:
+    11px/16px ui-monospace,
+    monospace;
+}
+.vb .vw-modal {
+  width: min(860px, 95vw);
+  overscroll-behavior: contain;
+}
+.vw-modal .vw-topline {
+  margin-bottom: 14px;
+}
+.vw-modal .vb-transcript {
+  max-height: 23vh;
+}
+.vw-modal .vb-screen video {
+  max-height: 37vh;
+}
+@container workspace (max-width: 1100px) {
+  .vw-grid.vw-docs {
+    grid-template-columns: minmax(0, 1fr) 305px;
+  }
+  .vw-docs .vw-tree {
+    grid-column: 1/-1;
+    height: auto;
+    padding: 5px 10px;
+  }
+  .vw .vw-toggle {
+    display: flex;
+  }
+  .vw-tree:not(.vw-expanded) .vw-folder {
+    display: none;
+  }
+  .vw-expanded {
+    max-height: 340px;
+  }
+  .vw-pane {
+    padding: 16px;
+  }
+  .vw-reader {
+    padding: 0;
+  }
+}
+@container workspace (max-width: 850px) {
+  .vw-bar {
+    gap: 10px;
+  }
+  .vw .vw-info {
+    flex: 1;
+  }
+  .vw-find {
+    order: 3;
+    width: 100%;
+  }
+  .vw-results {
+    width: 100%;
+  }
+  .vw-grid,
+  .vw-grid.vw-docs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vw-pane,
+  .vw-canvas {
+    height: auto;
+  }
+  .vw-reader .vw-topline {
+    position: static;
+    padding: 10px;
+  }
+  .vw .vw-info strong {
+    font-size: 14px;
+  }
+  .vw-info span {
+    font-size: 12px;
+  }
+  .vw .vw-info {
+    gap: 6px;
+  }
+  .vw-reader .vw-topline button {
+    padding: 4px;
+  }
+}

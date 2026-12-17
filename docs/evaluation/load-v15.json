@@ -1,0 +1,41 @@
+[ {
+  "courses" : 10,
+  "threads" : 1,
+  "samples" : 200,
+  "failures" : 0,
+  "requestsPerSecond" : 60.58465219305384,
+  "p50Ms" : 16.3924,
+  "p95Ms" : 18.0613,
+  "p99Ms" : 20.0375,
+  "maxLoadedSegments" : 1
+}, {
+  "courses" : 10,
+  "threads" : 8,
+  "samples" : 200,
+  "failures" : 0,
+  "requestsPerSecond" : 361.56453312256536,
+  "p50Ms" : 21.8103,
+  "p95Ms" : 23.7657,
+  "p99Ms" : 26.7349,
+  "maxLoadedSegments" : 1
+}, {
+  "courses" : 100,
+  "threads" : 1,
+  "samples" : 200,
+  "failures" : 0,
+  "requestsPerSecond" : 52.094532301149634,
+  "p50Ms" : 19.0358,
+  "p95Ms" : 21.0766,
+  "p99Ms" : 22.8261,
+  "maxLoadedSegments" : 1
+}, {
+  "courses" : 100,
+  "threads" : 8,
+  "samples" : 200,
+  "failures" : 0,
+  "requestsPerSecond" : 263.8619896249466,
+  "p50Ms" : 29.7152,
+  "p95Ms" : 36.0107,
+  "p99Ms" : 39.8452,
+  "maxLoadedSegments" : 1
+} ]
